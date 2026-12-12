@@ -3,7 +3,7 @@
   "name": "Ethiopia Organic Limu G2",
   "short": "LIMU G2",
   "status": "active",
-  "version": 3,
+  "version": 4,
   "source_url": "https://coffeebeancorral.com/products/ethiopian-organic-limu-g2",
   "origin": "Ethiopia, Oromia, Jimma zone, Limu",
   "process": "Washed",
@@ -11,7 +11,7 @@
   "variety": "Ethiopian landraces / heirloom",
   "vendor_notes": "Fruity with lime citrus, herbal and floral notes. Chocolaty and complex. Brightness 6/7, body 4/7, sweetness 3/7, complexity 7/7.",
   "goal": "Bright, fruity, floral light roast for espresso",
-  "rationale": "High-grown (1,900 m) washed heirloom beans are small and dense: they take heat well and need a strong start, or the roast runs out of momentum and tastes flat. The lime and floral notes are fragile, so development stays short (DTR ~18%, ~9-10 C after FC). Sweetness is the weak spot (3/7), and light Ethiopians can be sour as espresso, so development isn't cut to the bone. If shots are sour or thin, add 10-15 s of development first.",
+  "rationale": "High-grown (1,900 m) washed heirloom beans are small and dense: they take heat well and need a strong start, or the roast runs out of momentum and tastes flat. The lime and floral notes are fragile, so development stays short (DTR ~17%, ~8.5 C after FC). Sweetness is the weak spot (3/7), and light Ethiopians can be sour as espresso, so development isn't cut to the bone. If shots are sour or thin, add 10-15 s of development first. v4: real roasts held RoR flat at ~9-10 C/min from 4:00 into and through FC and finished at 199-201 C with 12+ C of development, which mutes the lime and florals and tastes roasty. Burner steps now come earlier and go deeper (43% ~1:30 before FC, 34% at FC, 25% a minute after) and the drop is ~8.5 C after FC (~197.5 C).",
   "plan": {
     "preheat_sv_c": 195.0,
     "charge_bt_c": 195.0,
@@ -21,37 +21,37 @@
     "dry_end_s": 210.0,
     "fc_s": 440.0,
     "fc_bt_c": 189.0,
-    "drop_s": 535.0,
-    "drop_bt_c": 198.5,
-    "dev_ror_ratio": 0.5
+    "drop_s": 530.0,
+    "drop_bt_c": 197.5,
+    "dev_ror_ratio": 0.45
   },
   "targets": {
     "total_time_s": [
-      495,
-      570
+      500,
+      560
     ],
     "dtr_pct": [
-      16,
-      20
+      15,
+      19
     ],
     "dev_delta_c": [
-      8,
-      12
+      7,
+      10
     ],
     "dev_time_s": [
-      80,
-      110
+      75,
+      105
     ]
   },
   "steps": [
-    "Preheat to 195 C, then hold steady 10+ min (BT/ET flat).",
+    "Preheat to 195 C. Hold until ET is flat 5+ min (1st roast ~15).",
     "Charge 170 g at BT 195. Burner 75%, air 30, drum 90.",
     "TP ~0:36 near 110 C. RoR is highest here, then falls.",
     "Dry end 150 C (~3:30): burner 65%, air 40.",
-    "At 168 C (~5:05): burner 55%, air 45.",
-    "At 179 C (~6:11): burner 47%. RoR ~10 and falling.",
-    "FC ~7:20 at ~189 C: burner 42%, air 50. Then 37%.",
-    "Drop ~8:55 at ~198.5 C (9.5 C after FC)."
+    "At 165 C (~4:47): burner 52%, air 45.",
+    "At 176 C (~5:51): burner 43%. RoR ~9 and falling.",
+    "FC ~7:20 at ~189 C: burner 34%, air 50. Then 28% at +30 s, 25% at +60 s.",
+    "Drop ~8:50 at ~197.5 C (8.5 C after FC). Drop on temperature, not DTR."
   ],
   "rest": {
     "min_days": 10,
@@ -72,23 +72,28 @@
       "air": 40
     },
     {
-      "bt_c": 168,
-      "burner": 55,
+      "bt_c": 165,
+      "burner": 52,
       "air": 45
     },
     {
-      "bt_c": 179,
-      "burner": 47
+      "bt_c": 176,
+      "burner": 43
     },
     {
       "at": "fc",
-      "burner": 42,
+      "burner": 34,
       "air": 50
     },
     {
       "at": "fc",
       "after_s": 30,
-      "burner": 37
+      "burner": 28
+    },
+    {
+      "at": "fc",
+      "after_s": 60,
+      "burner": 25
     }
   ],
   "history": [
@@ -106,6 +111,11 @@
       "version": 3,
       "date": "2026-10-02",
       "note": "Re-fitted the first 3-4 minutes to five real roasts (2026-09-29 to 10-02): on this roaster TP comes at ~0:35 at 108-116 C (not ~0:42 at ~100 C), RoR is highest right after TP and only falls, dry end lands ~3:35-3:55 and FC ~7:12-7:25 at 187-189 C. Earlier versions put the start 10-20 C too low, which invited cutting heat early and a hot finish. FC temperature, roast level and development are unchanged."
+    },
+    {
+      "version": 4,
+      "date": "2026-12-12",
+      "note": "Tuned from roasts 2026-10-01 and 2026-10-08 (cups flat, bitter/roasty at 7-14 days rest). RoR stayed ~9-10 from 4:00 into FC (10.6 at FC on 10-08 vs 8 planned) and 6-8 at drop (planned 4); with drop timed by DTR this gave 12+ C after FC and drops at 199-201 C. The roast that cut to ~26% at FC (10-01) had the best-shaped finish. v4: deeper, earlier burner steps (165 C: 52%, 176 C: 43%, FC: 34%, +30 s: 28%, +60 s: 25%), drop 197.5 C (8.5 C after FC), dev_ror_ratio 0.45. Preheat until ET is flat."
     }
   ]
 }

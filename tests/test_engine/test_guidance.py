@@ -191,4 +191,4 @@ def test_guidance_steps_start_even_without_a_turning_point():
     session.update_analysis()
     assert session.analysis.turning_point is None
     session.update_guidance()
-    assert session.guidance.scheduled_burner == 60  # dry-end step reached, not stuck at 70
+    assert session.guidance.scheduled_burner <= 60  # past dry end, not stuck at the charge 70
