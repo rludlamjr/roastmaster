@@ -290,15 +290,8 @@ def _handle_input(
             if phase == RoastPhase.IDLE:
                 session.fsm.start_preheat(elapsed)
 
-            # Heating and cooling are mutually exclusive on the Kaleido.
-            # Always attempt to turn cooling off, even if our local session state
-            # believes it is already off (device state may persist across runs).
-            try:
-                device.set_cooling_switch(False)
-            except (ConnectionError, OSError, RuntimeError, TimeoutError) as exc:
-                logger.warning("Cooling switch error: %s", exc)
-                return "COOL OFF FAILED"
-            session.cooling_enabled = False
+            # Heat and cooling are independent on the Kaleido: the cooling tray
+            # can keep running on the last batch while the drum preheats.
 
             # Enable roaster PID — the Kaleido requires PID active (AH=1)
             # before the heating element will actually turn on.
@@ -367,17 +360,8 @@ def _handle_input(
     if event == InputEvent.COOL_TOGGLE:
         desired = not session.cooling_enabled
         if desired:
-            # Gate heating off immediately regardless of device response.
+            # Leaves heat alone, so the next batch can preheat while this one cools.
             session.cooling_enabled = True
-            session.heat_enabled = False
-            try:
-                device.set_heater(0)
-            except (ConnectionError, OSError, RuntimeError) as exc:
-                logger.warning("Heater off error: %s", exc)
-            try:
-                device.set_heating_switch(False)
-            except (ConnectionError, OSError, RuntimeError, TimeoutError) as exc:
-                logger.warning("Heating switch error: %s", exc)
             try:
                 device.set_cooling_switch(True)
             except (ConnectionError, OSError, RuntimeError, TimeoutError) as exc:
